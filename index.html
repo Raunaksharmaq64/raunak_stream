@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicStream | Premium Audio Experience</title>
+    <!-- 
+    =========================================
+      FILE: index.html
+      DESCRIPTION: 
+      Primary entry point for SonicStream.
+      Contains the layout for navigation, 
+      tabs, playlist, and the music player.
+    =========================================
+    -->
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Dashboard Sidebar -->
+        <aside class="sidebar" aria-label="Main Navigation">
+            <div class="logo">
+                <i data-lucide="music"></i>
+                <span>Raunak's Stream</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-tab active" data-tab="explore" title="All Songs">
+                    <i data-lucide="home"></i> <span>Explore</span>
+                </button>
+                <button class="nav-tab" data-tab="library" title="Recently Played">
+                    <i data-lucide="clock"></i> <span>Library</span>
+                </button>
+                <button class="nav-tab" data-tab="favorites" title="Liked Songs">
+                    <i data-lucide="heart"></i> <span>Favorites</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">S</div>
+                    <div class="user-details">
+                        <p class="user-name">Guest User</p>
+                        <p class="user-plan">Free Streamer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content" id="mainContent">
+            <div id="drawerOverlay" class="drawer-overlay"></div>
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menuToggle" class="btn-menu" aria-label="Open menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-container">
+                        <div class="search-bar">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="searchInput" placeholder="Search by song name..."
+                                aria-label="Search songs">
+                            <button id="clearSearch" class="btn-clear" aria-label="Clear search" hidden>
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="header-actions">
+                        <button id="themeToggle" class="btn-action" title="Toggle Theme">
+                            <i data-lucide="moon" id="themeIcon"></i>
+                        </button>
+                        <button class="btn-action" title="Settings">
+                            <i data-lucide="settings"></i>
+                        </button>
+                    </div>
+            </header>
+
+            <section class="content-section">
+                <div class="section-title">
+                    <h1 id="viewTitle">Explore</h1>
+                    <span id="itemCount" class="badge">0 Songs</span>
+                </div>
+
+                <!-- Playlist Display -->
+                <div class="playlist-grid" id="playlistGrid">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="noResults" class="empty-state" hidden>
+                    <div class="empty-icon"><i data-lucide="search-x"></i></div>
+                    <h3>No songs found</h3>
+                    <p>Try matching the exact name or clear your filters.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Fixed Bottom Player Control -->
+        <footer class="player-container">
+            <div class="player-inner glass">
+                <!-- Track Info -->
+                <div class="track-info">
+                    <div class="track-thumb" id="playerThumb">
+                        <i data-lucide="disc" class="rotating"></i>
+                    </div>
+                    <div class="track-titles">
+                        <h4 id="currentTitle">Not Playing</h4>
+                        <p id="currentArtist">Select a track</p>
+                    </div>
+                    <button id="btnLike" class="btn-like" title="Add to Favorites">
+                        <i data-lucide="heart" id="likeIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Main Controls -->
+                <div class="playback-controls">
+                    <div class="action-buttons">
+                        <button id="btnShuffle" class="btn-sm" title="Shuffle"><i data-lucide="shuffle"></i></button>
+                        <button id="btnPrev" class="btn-md" title="Previous"><i data-lucide="skip-back"></i></button>
+                        <button id="btnPlayPause" class="btn-play" title="Play/Pause">
+                            <i data-lucide="play" id="playPauseIcon"></i>
+                        </button>
+                        <button id="btnNext" class="btn-md" title="Next"><i data-lucide="skip-forward"></i></button>
+                        <button id="btnRepeat" class="btn-sm" title="Repeat"><i data-lucide="repeat"></i></button>
+                    </div>
+                    <div class="scrub-bar">
+                        <span id="currentTime" class="time">0:00</span>
+                        <div class="progress-area" id="progressArea">
+                            <div class="progress-bar">
+                                <div class="progress-played" id="progressPlayed"></div>
+                                <div class="progress-handle"></div>
+                            </div>
+                        </div>
+                        <span id="duration" class="time">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Utilities (Volume, Vis, etc.) -->
+                <div class="utility-controls">
+                    <div class="visualizer-mock" id="visualizerMock">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="volume-group">
+                        <button id="btnMute" class="btn-vol"><i data-lucide="volume-2" id="volIcon"></i></button>
+                        <div class="volume-slider" id="volumeSlider">
+                            <div class="volume-bar">
+                                <div class="volume-fill" id="volumeLevel"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal-container">
+            <div class="modal-content glass">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button class="btn-close-modal" id="closeSettings"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Reset App Data</h3>
+                            <p>Clear all favorites, history, and settings.</p>
+                        </div>
+                        <button id="btnResetData" class="btn-danger">Reset</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>About Raunak's Stream</h3>
+                            <p>Version 2.0.1 - Premium Architecture by Raunak sharma
+                                <br>
+                                <br>
+                                <a href="https://github.com/Raunaksharmaq64">Raunak's GitHub</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Canvas for Thermal Thumbnail Logic -->
+    <canvas id="thumbGenCanvas" width="500" height="500" style="display: none;"></canvas>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+    <script>
+        // Start Lucide
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
